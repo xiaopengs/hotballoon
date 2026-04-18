@@ -1,0 +1,8 @@
+<view 
+  class="location-btn" 
+  style="width: {{size}}; height: {{size}};"
+  bindtap="onTap"
+>
+  <van-loading wx:if="{{loading}}" size="24px" color="#FF6B35" />
+  <image wx:else src="/images/location.png" mode="aspectFit" />
+</view>

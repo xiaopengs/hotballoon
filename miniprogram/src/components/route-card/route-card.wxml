@@ -1,0 +1,33 @@
+<view class="route-card" bindtap="onTap">
+  <view class="card-indicator" style="background-color: {{routeTypes[route.type].color}}"></view>
+  
+  <view class="card-content">
+    <view class="card-header">
+      <view class="route-type" style="background-color: {{routeTypes[route.type].color}}">
+        {{routeTypes[route.type].name}}
+      </view>
+      <view class="distance" wx:if="{{showDistance && route.distance_km}}">
+        <van-icon name="location-o" size="12px" />
+        {{route.distance_km >= 1000 ? (route.distance_km / 1000).toFixed(1) + 'km' : route.distance_km.toFixed(0) + 'm'}}
+      </view>
+    </view>
+
+    <view class="route-name">{{route.name}}</view>
+
+    <view class="route-stats" wx:if="{{route.distance || route.elevation_gain || route.estimated_time}}">
+      <view class="stat" wx:if="{{route.distance}}">
+        {{(route.distance / 1000).toFixed(1)}}km
+      </view>
+      <view class="stat" wx:if="{{route.elevation_gain}}">
+        {{route.elevation_gain}}m爬升
+      </view>
+      <view class="stat" wx:if="{{route.estimated_time}}">
+        {{route.estimated_time}}
+      </view>
+    </view>
+  </view>
+
+  <view class="arrow">
+    <van-icon name="arrow" size="14px" color="#CCC" />
+  </view>
+</view>

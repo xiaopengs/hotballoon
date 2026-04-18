@@ -1,0 +1,16 @@
+:root {
+  --primary-color: #FF6B35;
+  --color-cycling: #1565C0;
+  --color-hiking: #2E7D32;
+  --bg-color: #F7F7F7;
+  --text-primary: #1A1A1A;
+  --text-secondary: #666666;
+  --text-hint: #999999;
+  --border-color: #EEEEEE;
+  --white: #FFFFFF;
+  --shadow-light: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+  --shadow-medium: 0 4rpx 16rpx rgba(0, 0, 0, 0.12);
+  --radius-small: 12rpx;
+  --radius-medium: 20rpx;
+  --radius-large: 32rpx;
+}

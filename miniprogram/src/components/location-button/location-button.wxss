@@ -1,0 +1,13 @@
+.location-btn {
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.location-btn image {
+  width: 50%;
+  height: 50%;
+}

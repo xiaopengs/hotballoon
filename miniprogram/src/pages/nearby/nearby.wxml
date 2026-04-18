@@ -1,0 +1,128 @@
+<view class="container">
+  <!-- 顶部搜索和筛选 -->
+  <view class="header">
+    <view class="search-bar">
+      <van-search
+        value="{{searchKey}}"
+        placeholder="搜索路线名称"
+        shape="round"
+        background="#fff"
+        bind:search="onSearchConfirm"
+        bind:change="onSearch"
+      />
+    </view>
+
+    <!-- 类型标签 -->
+    <view class="type-filter">
+      <view 
+        class="type-item {{selectedType === item.key ? 'active' : ''}}"
+        wx:for="{{typeList}}"
+        wx:key="key"
+        data-type="{{item.key}}"
+        bindtap="onTypeChange"
+      >
+        {{item.name}}
+      </view>
+    </view>
+
+    <!-- 排序 -->
+    <view class="sort-bar">
+      <text class="sort-label">排序：</text>
+      <view 
+        class="sort-item {{sortBy === 'distance' ? 'active' : ''}}"
+        data-sort="distance"
+        bindtap="onSortChange"
+      >
+        距离
+      </view>
+      <view 
+        class="sort-item {{sortBy === 'difficulty' ? 'active' : ''}}"
+        data-sort="difficulty"
+        bindtap="onSortChange"
+      >
+        难度
+      </view>
+      <view 
+        class="sort-item {{sortBy === 'time' ? 'active' : ''}}"
+        data-sort="time"
+        bindtap="onSortChange"
+      >
+        时长
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading}}">
+    <van-loading color="#FF6B35" size="48px">加载中...</van-loading>
+  </view>
+
+  <!-- 路线列表 -->
+  <scroll-view 
+    class="route-list"
+    scroll-y
+    enable-back-to-top
+    bindscrolltolower="onReachBottom"
+    wx:elif="{{routes.length > 0}}"
+  >
+    <view 
+      class="route-card"
+      wx:for="{{routes}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="goToDetail"
+    >
+      <!-- 左侧类型色条 -->
+      <view class="card-indicator" style="background-color: {{routeTypes[item.type].color}}"></view>
+
+      <!-- 卡片内容 -->
+      <view class="card-content">
+        <view class="card-header">
+          <view class="route-type-tag" style="background-color: {{routeTypes[item.type].color}}">
+            {{routeTypes[item.type].name}}
+          </view>
+          <view class="distance-tag">
+            <van-icon name="location-o" size="14px" />
+            <text>{{item.distance_km >= 1000 ? (item.distance_km / 1000).toFixed(1) + 'km' : item.distance_km.toFixed(0) + 'm'}}</text>
+          </view>
+        </view>
+
+        <view class="route-name">{{item.name}}</view>
+
+        <view class="route-desc" wx:if="{{item.description}}">
+          {{item.description}}
+        </view>
+
+        <view class="card-stats">
+          <view class="stat">
+            <van-icon name="friends-o" size="14px" />
+            <text>{{item.elevation_gain || '--'}}m爬升</text>
+          </view>
+          <view class="stat">
+            <van-icon name="clock-o" size="14px" />
+            <text>{{item.estimated_time || '--'}}</text>
+          </view>
+          <view class="stat">
+            <van-icon name="chart-orders-o" size="14px" />
+            <text>{{item.difficulty || '--'}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 右侧箭头 -->
+      <view class="card-arrow">
+        <van-icon name="arrow" size="16px" color="#CCC" />
+      </view>
+    </view>
+
+    <!-- 底部占位 -->
+    <view class="list-footer">
+      <text wx:if="{{routes.length > 0}}">共 {{routes.length}} 条路线</text>
+    </view>
+  </scroll-view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:elif="{{!loading}}">
+    <van-empty description="附近没有找到路线" />
+  </view>
+</view>

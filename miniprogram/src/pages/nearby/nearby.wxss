@@ -1,0 +1,166 @@
+.container {
+  min-height: 100vh;
+  background: var(--bg-color);
+}
+
+.header {
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding-bottom: 16rpx;
+}
+
+.search-bar {
+  padding: 0 16rpx;
+}
+
+.type-filter {
+  display: flex;
+  padding: 0 24rpx;
+  gap: 16rpx;
+}
+
+.type-item {
+  padding: 10rpx 24rpx;
+  background: var(--bg-color);
+  border-radius: 24rpx;
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+}
+
+.type-item.active {
+  background: var(--primary-color);
+  color: #fff;
+}
+
+.sort-bar {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 24rpx 0;
+  gap: 8rpx;
+}
+
+.sort-label {
+  font-size: 24rpx;
+  color: var(--text-hint);
+}
+
+.sort-item {
+  padding: 8rpx 16rpx;
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  background: var(--bg-color);
+  border-radius: 8rpx;
+  margin-right: 8rpx;
+}
+
+.sort-item.active {
+  color: var(--primary-color);
+  background: rgba(255, 107, 53, 0.1);
+}
+
+/* 加载 */
+.loading {
+  padding: 120rpx 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 路线列表 */
+.route-list {
+  height: calc(100vh - 280rpx);
+  padding: 24rpx;
+}
+
+.route-card {
+  display: flex;
+  background: #fff;
+  border-radius: var(--radius-medium);
+  margin-bottom: 20rpx;
+  overflow: hidden;
+  box-shadow: var(--shadow-light);
+}
+
+.card-indicator {
+  width: 8rpx;
+  flex-shrink: 0;
+}
+
+.card-content {
+  flex: 1;
+  padding: 24rpx;
+  padding-left: 20rpx;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.route-type-tag {
+  display: inline-block;
+  padding: 4rpx 12rpx;
+  border-radius: 6rpx;
+  font-size: 20rpx;
+  color: #fff;
+}
+
+.distance-tag {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  font-size: 22rpx;
+  color: var(--text-secondary);
+}
+
+.route-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8rpx;
+}
+
+.route-desc {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin-bottom: 12rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-stats {
+  display: flex;
+  gap: 24rpx;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  font-size: 22rpx;
+  color: var(--text-hint);
+}
+
+.card-arrow {
+  display: flex;
+  align-items: center;
+  padding-right: 20rpx;
+}
+
+.list-footer {
+  text-align: center;
+  padding: 32rpx;
+  font-size: 24rpx;
+  color: var(--text-hint);
+}
+
+.empty {
+  padding-top: 200rpx;
+}

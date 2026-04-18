@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>热气球 - 户外路线发现</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="https://a.amap.com/jsapi_demos/static/demo-center/css/demo-center.min.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <h1 class="logo">🎈 热气球</h1>
+      <div class="header-actions">
+        <button id="btn-locate" class="btn-icon" title="定位">📍</button>
+        <button id="btn-upload" class="btn-icon" title="上传路线">➕</button>
+      </div>
+    </header>
+
+    <!-- Map Container -->
+    <div id="map-container">
+      <div id="amap" class="map"></div>
+      <!-- Route List Panel -->
+      <div id="route-panel" class="route-panel">
+        <div class="panel-header">
+          <h3>附近路线</h3>
+          <div class="radius-selector">
+            <label>范围:</label>
+            <select id="radius-select">
+              <option value="1000">1km</option>
+              <option value="3000" selected>3km</option>
+              <option value="5000">5km</option>
+              <option value="10000">10km</option>
+            </select>
+          </div>
+        </div>
+        <div id="route-list" class="route-list">
+          <div class="empty-state">正在加载附近路线...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Route Detail Modal -->
+    <div id="route-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="modal-route-name">路线详情</h3>
+          <button id="modal-close" class="btn-close">×</button>
+        </div>
+        <div class="modal-body" id="modal-body">
+          <!-- Route details will be inserted here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div id="upload-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>上传GPX路线</h3>
+          <button id="upload-close" class="btn-close">×</button>
+        </div>
+        <div class="modal-body">
+          <form id="upload-form">
+            <div class="form-group">
+              <label>GPX文件</label>
+              <input type="file" id="gpx-file" accept=".gpx" required>
+            </div>
+            <div class="form-group">
+              <label>路线名称</label>
+              <input type="text" id="route-name" placeholder="自动从GPX提取">
+            </div>
+            <div class="form-group">
+              <label>类型</label>
+              <select id="route-type">
+                <option value="">自动</option>
+                <option value="cycling">骑行</option>
+                <option value="hiking">徒步</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>难度</label>
+              <select id="route-difficulty">
+                <option value="">选择难度</option>
+                <option value="简单">简单</option>
+                <option value="中等">中等</option>
+                <option value="困难">困难</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>标签（逗号分隔）</label>
+              <input type="text" id="route-tags" placeholder="如：环线,公园">
+            </div>
+            <button type="submit" class="btn-primary">上传</button>
+            <div id="upload-status" class="upload-status"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="https://webapi.amap.com/maps?v=2.0&key=b2d876e8d210c56d41af764235b3f75b&plugin=AMap.Geolocation"></script>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/location.js"></script>
+  <script src="/static/js/map.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

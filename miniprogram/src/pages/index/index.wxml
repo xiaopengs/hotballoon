@@ -1,0 +1,87 @@
+<view class="container">
+  <!-- 全屏地图 -->
+  <map
+    id="mainMap"
+    class="map"
+    latitude="{{latitude}}"
+    longitude="{{longitude}}"
+    scale="{{scale}}"
+    markers="{{markers}}"
+    show-location
+    enable-rotate
+    enable-overlooking
+    bindtap="onMapTap"
+    bindmarkertap="onMarkerTap"
+    bindregionchange="onMapChange"
+  ></map>
+
+  <!-- 顶部类型筛选 -->
+  <view class="type-filter">
+    <scroll-view scroll-x class="type-scroll">
+      <view 
+        class="type-item {{selectedType === item.key ? 'active' : ''}}"
+        wx:for="{{typeList}}"
+        wx:key="key"
+        data-type="{{item.key}}"
+        bindtap="onTypeChange"
+      >
+        {{item.name}}
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 定位按钮 -->
+  <view class="location-btn" bindtap="onRelocate">
+    <image src="/images/location.png" mode="aspectFit" />
+  </view>
+
+  <!-- 列表按钮 -->
+  <view class="list-btn" bindtap="goToNearby">
+    <image src="/images/list.png" mode="aspectFit" />
+  </view>
+
+  <!-- 底部路线面板 -->
+  <view class="route-panel {{showRoutePanel ? 'show' : ''}}">
+    <view class="panel-header">
+      <view class="panel-handle"></view>
+      <view class="panel-title">路线预览</view>
+      <view class="panel-close" bindtap="onClosePanel">
+        <van-icon name="cross" size="20px" />
+      </view>
+    </view>
+    
+    <view class="panel-content" wx:if="{{currentRoute}}">
+      <view class="route-info">
+        <view class="route-type-tag" style="background-color: {{routeTypes[currentRoute.type].color}}">
+          {{routeTypes[currentRoute.type].name}}
+        </view>
+        <view class="route-name">{{currentRoute.name}}</view>
+      </view>
+      
+      <view class="route-stats">
+        <view class="stat-item">
+          <view class="stat-value">{{currentRoute.distance ? (currentRoute.distance / 1000).toFixed(1) : '--'}}</view>
+          <view class="stat-label">公里</view>
+        </view>
+        <view class="stat-item">
+          <view class="stat-value">{{currentRoute.elevation_gain || '--'}}</view>
+          <view class="stat-label">爬升(m)</view>
+        </view>
+        <view class="stat-item">
+          <view class="stat-value">{{currentRoute.difficulty || '--'}}</view>
+          <view class="stat-label">难度</view>
+        </view>
+        <view class="stat-item">
+          <view class="stat-value">{{currentRoute.estimated_time || '--'}}</view>
+          <view class="stat-label">时长</view>
+        </view>
+      </view>
+
+      <view class="route-actions">
+        <van-button type="primary" size="large" round bind:click="goToDetail" data-id="{{currentRoute.id}}">
+          查看详情
+        </van-button>
+      </view>
+    </view>
+  </view>
+</view>
